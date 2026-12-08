@@ -34,8 +34,6 @@ jobs:
       - name: Build @excalidraw packages from source
         if: steps.vendor-cache.outputs.cache-hit != 'true'
         run: |
-          corepack enable
-          corepack prepare yarn@1.22.22 --activate
           cd frontend
           npm run excalidraw:build-from-source -- --pack-only
 
